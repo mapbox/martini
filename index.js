@@ -64,6 +64,7 @@ class Tile {
     update() {
         const {numTriangles, numParentTriangles, coords, gridSize: size} = this.martini;
         const {terrain, errors} = this;
+        errors.fill(0);
 
         // iterate over all possible triangles, starting from the smallest level
         for (let i = numTriangles - 1; i >= 0; i--) {
