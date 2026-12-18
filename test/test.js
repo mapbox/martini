@@ -32,3 +32,15 @@ test('generates a mesh', () => {
         37, 37, 16, 39, 41, 37, 39, 38, 35, 32, 32, 10, 36, 38, 32, 36
     ], Array.from(mesh.triangles), 'correct triangles');
 });
+
+test('updating flattened terrain removes obsolete subdivisions', () => {
+    const martini = new Martini(5);
+    const heights = new Float32Array(25);
+    heights[12] = 10;
+    const tile = martini.createTile(heights);
+    assert.ok(tile.getMesh(1).triangles.length > 6);
+
+    heights[12] = 0;
+    tile.update();
+    assert.deepEqual(tile.getMesh(1), martini.createTile(heights).getMesh(1));
+});
